@@ -1,0 +1,103 @@
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    background-color: var(--color-header-bg);
+    color: var(--color-header-text);
+    font-family: "Nerko One", cursive;
+    position: relative;
+
+    .logo {
+        font-size: clamp(1.5rem, 3vw, 3rem);
+        text-decoration: none;
+        color: var(--color-header-text);
+    }
+
+    .hamburger {
+        display: none;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 25px;
+        height: 20px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+
+        span {
+            display: block;
+            height: 3px;
+            width: 100%;
+            background-color: var(--color-header-text);
+            border-radius: 2px;
+        }
+    }
+
+    .nav {
+        display: flex;
+        align-items: center;
+        gap: clamp(1rem, 2vw, 2rem);
+        font-size: clamp(1rem, 1.5vw, 1.25rem);
+
+        a {
+            text-decoration: none;
+            color: var(--color-header-text);
+            transition: color 0.3s ease;
+
+            &:hover {
+                color: var(--color-accent-primary);
+            }
+        }
+    }
+
+    @media (max-width: 768px) {
+        flex-wrap: wrap;
+        justify-content: space-between;
+
+        .hamburger {
+            display: flex;
+        }
+
+        .nav {
+            width: 100%;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+
+            &.open {
+                max-height: 500px;
+                /* large enough for all items */
+            }
+        }
+    }
+
+    @media (max-width: 480px) {
+        padding: 0.75rem;
+
+        .logo {
+            font-size: clamp(1.25rem, 4vw, 2rem);
+        }
+
+        .nav {
+            gap: 0.75rem;
+            font-size: 1rem;
+        }
+    }
+
+    @media (max-width: 250px) {
+        padding: 0.5rem;
+
+        .logo {
+            font-size: 1rem;
+        }
+
+        .nav {
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+    }
+}

@@ -1,0 +1,32 @@
+.formContainer {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.searchInput {
+    flex: 1;
+    padding: 0.375rem 0.75rem;
+    font-size: 1rem;
+    border: 1px solid #ced4da;
+    border-radius: 0.25rem;
+
+    &::placeholder {
+        font-family: "Nerko One", cursive;
+    }
+}
+
+.searchButton {
+    padding: 0.375rem 0.75rem;
+    font-size: 1rem;
+    color: #fff;
+    background-color: var(--secondary-color);
+    border: 1px solid var(--secondary-color);
+    border-radius: 0.25rem;
+    cursor: pointer;
+}
+
+.searchButton:hover {
+    background-color: var(--hover-highlight);
+    border-color: var(--hover-highlight-accent);
+}
