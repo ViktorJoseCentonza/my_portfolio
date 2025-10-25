@@ -3,7 +3,6 @@ import { createContext, useContext, useState } from "react";
 const eventsContext = createContext();
 
 function EventsProvider({ children }) {
-
     const [events, setEvents] = useState([
         {
             id: 1,
@@ -65,15 +64,25 @@ function EventsProvider({ children }) {
             description: "Nuove uscite, realtà virtuale e tornei per gamer di ogni età.",
             image_url: "https://images.unsplash.com/photo-1511512578047-dfb367046420",
         },
-    ]
-    )
+    ]);
 
+    // --- NEW CRUD functions ---
+    const addEvent = (event) => {
+        setEvents((prev) => [...prev, { ...event, id: Date.now() }]);
+    };
 
+    const updateEvent = (updatedEvent) => {
+        setEvents((prev) =>
+            prev.map((e) => (e.id === updatedEvent.id ? updatedEvent : e))
+        );
+    };
+
+    const deleteEvent = (id) => {
+        setEvents((prev) => prev.filter((e) => e.id !== id));
+    };
 
     return (
-        <eventsContext.Provider
-            value={{ events }}
-        >
+        <eventsContext.Provider value={{ events, addEvent, updateEvent, deleteEvent }}>
             {children}
         </eventsContext.Provider>
     );
@@ -83,8 +92,6 @@ function useEvents() {
     const context = useContext(eventsContext);
     return context;
 }
-
-
 
 export { EventsProvider, useEvents };
 
