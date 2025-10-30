@@ -1,4 +1,5 @@
 import AdminTable from "@/components/AdminTable/AdminTable";
+import ContentRow from "@/components/ContentRow/ContentRow";
 import Shelf from "@/components/Shelf/Shelf";
 import { useEvents } from "@/contexts/GlobalContext";
 export default function Home() {
@@ -7,6 +8,7 @@ export default function Home() {
         <>
             <AdminTable />
             <Shelf events={events} />
+            <ContentRow />
         </>
     )
 }

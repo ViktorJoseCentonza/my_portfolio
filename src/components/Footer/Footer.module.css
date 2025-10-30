@@ -6,7 +6,6 @@
     color: var(--color-footer-text);
     padding: 2rem;
     gap: 2rem;
-    font-family: "Nerko One", cursive;
 
     a {
         color: var(--color-footer-text);
